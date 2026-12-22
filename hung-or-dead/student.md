@@ -6,7 +6,7 @@ Group: ________________________________    Date: __________________
 
 ## Introduction
 
-On November 20, 2026, a program ran for 40 seconds on a processor aboard OPS-SAT PRETTY, an ESA satellite. It ran as three copies, so that the work could go on if a copy failed. Faults were injected on purpose during the run. You have the telemetry. Find out what failed, when it failed and what the software did about it.
+On November 20, 2026, a program ran for 40 seconds on a processor aboard OPS-SAT PRETTY, an ESA satellite. It ran as three copies, so that the work could go on if a copy failed. Faults were injected on purpose during the run. You have the telemetry. Find out what failed, when it failed and what the software did about it. Then, in Part 2, your instructor causes the same two kinds of fault on a CubeSatSim, and you find them from its telemetry.
 
 A copy can fail in two ways that look the same at first, because the copy goes silent in both.
 
@@ -37,7 +37,7 @@ Open the telemetry in a spreadsheet. It has one row for each of the 399 cycles. 
 | mode | VOTE, COMPARE or SELF-CHECK |
 | result | delivered, caught (the manager could not confirm an answer, so it delivered nothing), withheld (the cycle closed late) or idle (no result was due) |
 
-## Questions
+## Part 1: The satellite
 
 ### Question 1: The first loss
 
@@ -101,9 +101,57 @@ ____
 
 ____
 
-### Question 9: Your CubeSat
+## Part 2: Your CubeSatSim
 
-The main program of the CubeSatSim runs on one Raspberry Pi Zero, with no second copy. If that program hung in orbit, what would you see on the ground? What could reset it when nobody can press a button?
+The CubeSatSim has one Raspberry Pi and one copy of its main program, so there is nothing to vote with. Your instructor will cause two faults in that program, one at a time. One makes the program hang. The other kills it. Your instructor will not say which is which.
+
+Start with the CubeSatSim in BPSK mode and FoxTelem decoding its telemetry. Click a value in FoxTelem to open its graph. The time axis shows two numbers that you need. **Uptime** is the seconds since the Raspberry Pi last started. **Resets** counts how many times the Pi has started.
+
+Fill in the first column before the first fault. After each fault, watch for three minutes before you decide.
+
+| What to check | Before | Fault A | Fault B |
+|---|---|---|---|
+| Are new frames arriving? | | | |
+| Is the blue LED blinking? | | | |
+| Did it recover by itself? | | | |
+| Uptime when frames came back | | | |
+| Resets when frames came back | | | |
+
+### Question 9: Which is which?
+
+Which fault was the hang, and which one killed the program? What did you see that tells you?
+
+____
+
+____
+
+### Question 10: The blue LED
+
+Look at the blue LED in your table. Does a blinking LED prove that the main program is running? Why or why not?
+
+____
+
+____
+
+### Question 11: Recover it from the ground
+
+The program is hung and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another hang. What do Uptime and Resets show each time?
+
+____
+
+____
+
+### Question 12: Two systems
+
+On the satellite, a reset brought back the hung copy and not the dead one. What happened on the CubeSatSim? Why are the two systems different?
+
+____
+
+____
+
+### Question 13: Make it better
+
+What could you add to the CubeSatSim so that it recovers from a hang with no help from the ground?
 
 ____
 
@@ -111,6 +159,6 @@ ____
 
 ## About the data
 
-Every fault was injected on purpose by software, on a schedule. None came from radiation. The three copies ran on one processor. Mru Flight, the software in this lesson, ran as experiment exp4051 on ESA's OPS-SAT PRETTY.
+This is about the satellite telemetry in Part 1. Every fault was injected on purpose by software, on a schedule. None came from radiation. The three copies ran on one processor. Mru Flight, the software in this lesson, ran as experiment exp4051 on ESA's OPS-SAT PRETTY.
 
 This lesson is by Will Binns, [Mru](https://mru.space), and is free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

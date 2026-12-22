@@ -65,6 +65,7 @@ def telemetry(log, cycles):
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
     return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
 
 
@@ -123,7 +124,7 @@ def main():
     data = '<a href="/telemetry.csv" download>Telemetry (CSV)</a>'
     (site / "index.html").write_text(page(
         "Hung or Dead? · Mru", markdown((LESSON / "student.md").read_text()),
-        "A classroom lesson on finding a processor fault from 40 seconds of satellite telemetry.",
+        "A classroom lesson on finding a hung program and a dead one, from satellite telemetry and on a CubeSatSim.",
         data))
     (site / "instructor.html").write_text(page(
         "Hung or Dead? Instructor guide · Mru", markdown((LESSON / "instructor.md").read_text()),

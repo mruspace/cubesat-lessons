@@ -1,6 +1,6 @@
 # CubeSat lessons
 
-Classroom lessons that use telemetry from Mru Flight's runs in orbit on ESA's OPS-SAT PRETTY satellite. Students get only the telemetry and find the fault.
+Classroom lessons that use telemetry from Mru Flight's runs in orbit on ESA's OPS-SAT PRETTY satellite. Students get only the telemetry and find the fault. Then they find the same kinds of fault on a CubeSatSim.
 
 | Lesson | Students find | Files |
 |---|---|---|
