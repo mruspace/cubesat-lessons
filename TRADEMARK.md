@@ -39,7 +39,7 @@ Please don't, without asking us first:
 - Use **Mru**, **mru.space**, or any confusingly similar name or logo as the
   name, branding, logo, or domain of your own product, service, project, site,
   company, or social account.
-- Redistribute the whitepaper (in original or modified form) under the Mru name
+- Redistribute the lessons (in original or modified form) under the Mru name
   or mark in a way that suggests it's the official Mru.
 - Use the marks in a way that's likely to confuse people about the origin of a
   product or service, or that suggests endorsement or affiliation we haven't
