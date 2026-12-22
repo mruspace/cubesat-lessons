@@ -4,9 +4,13 @@ Instructor guide with answers. Version 1, draft for review, December 2026. Will 
 
 ## Overview
 
-Students get 40 seconds of real telemetry from a satellite in orbit. Three copies of one program were running when faults were injected on purpose. Using only the telemetry, students work out what failed, when it failed and what the software did about it.
+In Part 1, students get 40 seconds of real telemetry from a satellite in orbit. Three copies of one program were running when faults were injected on purpose. Using only the telemetry, students work out what failed, when it failed and what the software did about it.
 
-The failures that the CubeSatSim can simulate today are in its solar panels, buses, camera, payload, sensors and FM audio. This lesson adds a fault in a running program. It fits after the Telemetry and Troubleshooting activities. No CubeSatSim or ground station is needed.
+In Part 2, you cause the same two kinds of fault on a CubeSatSim, and students find them in FoxTelem. The two systems recover in opposite ways, and the last questions ask why.
+
+The failures that the CubeSatSim can simulate today are in its solar panels, buses, camera, payload, sensors and FM audio. This lesson adds a fault in a running program. It fits after the Telemetry and Troubleshooting activities.
+
+Part 1 needs no CubeSatSim, so it also works alone. For younger students or a short class, use Questions 1, 2, 3 and 5 and then Part 2.
 
 ## Students will learn
 
@@ -14,12 +18,15 @@ The failures that the CubeSatSim can simulate today are in its solar panels, bus
 - To tell when a fault started from when the software noticed it
 - To tell a hung program from a dead one by how it responds to a reset
 - Why a spacecraft limits its own automatic resets
+- To tell a restarted program from a restarted Raspberry Pi, using Uptime and Resets
 
 ## Materials
 
 - The student handout, one for each team
 - The telemetry, as a Google Sheet or a CSV file (399 rows)
 - A spreadsheet program for each team
+- For Part 2: a CubeSatSim, a ground station running FoxTelem and a way to log into the Raspberry Pi
+- Optional for Part 2: a handheld radio that sends DTMF tones, and a licensed amateur radio operator to use it
 
 ## Preparation
 
@@ -33,7 +40,7 @@ Do not tell students which copies fail. The handout says only that faults were i
 
 Read "How the software works" with the class. Then let the teams work through the questions in order. If a team is stuck, ask which columns change and point it to the three resets columns.
 
-## Questions and answers
+## Part 1: Questions and answers
 
 ### Question 1: The first loss
 
@@ -89,13 +96,7 @@ Some teams will say that the trouble started in cycle 151, by counting back thre
 - Cycles 300, 301 and 302, caught because only one copy answered
 - Cycle 303, idle because copy 0 was alone and checking itself, which gives a result only on even cycles
 
-### Question 9: Your CubeSat
-
-**Ask:** The main program of the CubeSatSim runs on one Raspberry Pi Zero, with no second copy. If that program hung in orbit, what would you see on the ground? What could reset it when nobody can press a button?
-
-**Answer:** This one is a discussion. New telemetry would stop, or the values would stop changing, while the satellite still had power. A watchdog can do the reset. It is a timer that restarts the processor unless the program keeps telling it that all is well. A command from the ground can also do it, if a separate receiver can act on the command.
-
-## What was injected
+### What was injected on the satellite
 
 | Cycle | Symptom | Cause | Did a reset restore it? |
 |---|---|---|---|
@@ -103,7 +104,73 @@ Some teams will say that the trouble started in cycle 151, by counting back thre
 | 150 | Copy 2 goes silent | Its process was killed by the operating system's kill signal (SIGKILL). | No, not in three resets |
 | 300 | Copy 1 goes silent again | The same simulated hang | Yes, on the first reset |
 
-A reset in this run did not start a new process, so the killed copy could not come back. An advanced class can discuss how the answer to Question 5 changes on a system where a reset loads the program again.
+A reset in this run did not start a new process, so the killed copy could not come back.
+
+## Part 2: The CubeSatSim
+
+This part follows the Troubleshooting guide. We worked it out from the CubeSatSim code of December 18, 2026. We tested the commands on a small Linux service with the same settings, but not yet on a CubeSatSim. Please try both exercises before class.
+
+### Before class
+
+- Put the CubeSatSim in BPSK mode and check that FoxTelem decodes it. Uptime and Resets are on the time axis of a FoxTelem graph.
+- Log into the Raspberry Pi and keep that window out of sight.
+- To use the radio in Question 11, turn on Command and Control with `CubeSatSim/config -T`. Without a radio, use only the pushbutton.
+
+Choose the order of the two exercises yourself and do not announce it. Give students three minutes after each one.
+
+### Exercise: The program hangs
+
+**Setup:** Type this command. It freezes the main program but does not end it.
+
+`sudo systemctl kill -s STOP cubesatsim`
+
+**Symptoms:** New frames stop and do not come back. The blue LED keeps blinking.
+
+**Causes:** A bug, such as a loop that never ends or a wait for a part that never answers. A bit flip in memory can also do it.
+
+**Restore:** Send DTMF 3# or press and release the pushbutton. To continue without a restart, type `sudo systemctl kill -s CONT cubesatsim`.
+
+### Exercise: The program is killed
+
+**Setup:** Type this command. It ends the main program at once.
+
+`sudo systemctl kill -s KILL cubesatsim`
+
+**Symptoms:** New frames stop, then come back with no help. In BPSK mode this can take a minute or more, because the new copy of the program must first restart the transmit service.
+
+**Causes:** A crash, such as a bad memory access, or Linux ending the program when memory runs out.
+
+**Restore:** Nothing to do. Linux starts the program again.
+
+### Question 9: Which is which?
+
+**Ask:** Which fault was the hang, and which one killed the program? What did you see that tells you?
+
+**Answer:** The hang is the one that did not recover by itself. The killed program came back with no help. Until then the two look the same in FoxTelem, because the frames stop in both.
+
+### Question 10: The blue LED
+
+**Ask:** Look at the blue LED in your table. Does a blinking LED prove that the main program is running? Why or why not?
+
+**Answer:** No. In BPSK mode a different program, transmit, blinks the LED on a timer. It keeps blinking while the main program is hung. A sign of life must come from the program that you want to check.
+
+### Question 11: Recover it from the ground
+
+**Ask:** The program is hung and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another hang. What do Uptime and Resets show each time?
+
+**Answer:** Send a Command and Control message by radio. DTMF 3# selects BPSK mode again, and that restarts the main program. It works during a hang because a separate program listens for commands. The Raspberry Pi itself keeps running, so Uptime carries on and Resets stays the same. The pushbutton restarts the whole Pi, so Uptime starts again near zero and Resets goes up by one.
+
+### Question 12: Two systems
+
+**Ask:** On the satellite, a reset brought back the hung copy and not the dead one. What happened on the CubeSatSim? Why are the two systems different?
+
+**Answer:** It was the other way around. The killed program came back by itself and the hung one stayed stuck. On the CubeSatSim, Linux watches for a program that ends and starts it again (the setting is Restart=always). A hung program has not ended, so Linux sees nothing wrong. On the satellite, the manager watched for silence, so it noticed both faults. Its reset did not start a new process, so it could not bring back a killed copy.
+
+### Question 13: Make it better
+
+**Ask:** What could you add to the CubeSatSim so that it recovers from a hang with no help from the ground?
+
+**Answer:** A watchdog. It is a timer that restarts the program, or the whole Raspberry Pi, unless the program keeps telling it that all is well. The signal must come from the main loop, for the reason in Question 10. Ask students what limit they would set on the restarts, as in Question 6.
 
 ## About the data
 

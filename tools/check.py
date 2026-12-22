@@ -76,8 +76,8 @@ check("caught cycles", where("result", "caught"), [300, 301, 302])
 check("withheld cycles", where("result", "withheld"), [150])
 check("idle cycles", where("result", "idle"), [303])
 
-key = guide.split("## Questions and answers")[1].split("## What was injected")[0]
-answers = re.split(r"### Question \d", key)[1:]
+key = guide.split("## Part 1: Questions and answers")[1].split("## About the data")[0]
+answers = re.split(r"### Question \d+", key)[1:]
 want = {1: [62], 2: [60, 61, 62], 3: [62, 63, 64], 4: [150, 153, 155, 157, 159],
         7: [300, 301, 302, 303, 304], 8: [394, 150, 300, 301, 302, 303]}
 for q, nums in want.items():
@@ -86,7 +86,7 @@ for q, nums in want.items():
 
 # the same questions in both files, and no answers in the student handout
 asked = re.findall(r"\*\*Ask:\*\* (.*)", key)
-check("questions in the guide", len(asked), 9)
+check("questions in the guide", len(asked), 13)
 check("questions missing from the handout", [a for a in asked if a not in student], [])
 leaks = [str(x) for x in (60, 61, 62, 63, 64, 150, 153, 155, 157, 159, 300, 301, 302, 303, 304, 394)
          if re.search(rf"\b{x}\b", student)]
