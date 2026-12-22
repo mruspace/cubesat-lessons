@@ -1,0 +1,14 @@
+// Unlisted lesson page: static files only, no Worker code.
+// Build first: python3 tools/build.py (writes dist/web).
+{
+  "name": "mru-lesson",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../dist/web",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [{ "pattern": "lesson.mru.space", "custom_domain": true }]
+}
