@@ -128,11 +128,11 @@ def main():
             f'<html><head><meta charset="utf-8"></head><body style="font-family:Arial;font-size:11pt">\n{markdown(text, doc=True)}\n</body></html>\n')
     data = '<a href="/telemetry.csv" download>Telemetry (CSV)</a>'
     (site / "index.html").write_text(page(
-        "Software Troubleshooting Activity · Mru", markdown((LESSON / "student.md").read_text()),
+        "Software Troubleshooting Activity · Mru Aerospace", markdown((LESSON / "student.md").read_text()),
         "A classroom lesson on telling a frozen program from a crashed one, from satellite telemetry and on a CubeSatSim.",
         data))
     (site / "instructor.html").write_text(page(
-        "Software Troubleshooting Activity Guide · Mru", markdown((LESSON / "instructor.md").read_text()),
+        "Software Troubleshooting Activity Guide · Mru Aerospace", markdown((LESSON / "instructor.md").read_text()),
         "Instructor guide with answers for the Software Troubleshooting Activity",
         data + ' <span class="sep">&middot;</span> <a href="/">Student handout</a>'))
     for f in [*(ROOT / "web" / "fonts").iterdir()]:

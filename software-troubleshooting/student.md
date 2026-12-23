@@ -1,6 +1,6 @@
 # Software Troubleshooting Activity
 
-Student handout by Will Binns, Mru. Version 1, draft for review, December 2026.
+Student handout by Will Binns, Mru Aerospace. Version 1, draft for review, December 2026.
 
 Group: ________________________________    Date: __________________
 
@@ -161,4 +161,4 @@ ____
 
 This is about the satellite telemetry in Part 1. Every fault was injected on purpose by software, on a schedule. None came from [radiation](https://www.esa.int/articles/radiation-satellites-unseen-enemy). The three copies ran on one processor. Mru Flight, the software in this lesson, ran as experiment exp4051 on ESA's OPS-SAT PRETTY.
 
-This lesson is by Will Binns, founder of [Mru](https://mru.space). Mru keeps complex systems on Earth and in space operating as components degrade or fail. The lesson is free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+This lesson is by Will Binns, founder of [Mru Aerospace](https://mru.space), which keeps complex systems on Earth and in space operating as components degrade or fail. The lesson is free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
