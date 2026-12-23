@@ -99,10 +99,11 @@ main b { font-weight: 600; }
 .nav { font-family: var(--mono); font-size: .8rem; color: var(--ink-faint); margin: 1.25rem 0 0; }
 .tbl-box { margin-bottom: 1.5rem; }
 .tbl td:first-child { min-width: 7rem; }
-textarea, input { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; min-width: 0; }
-textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+textarea { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; min-width: 0; }
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .blank { display: block; width: 100%; line-height: 2.1rem; resize: vertical; field-sizing: content;
   background: repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), var(--rule-strong) calc(2.1rem - 1px) 2.1rem) local; }
+.line { display: block; width: 100%; resize: none; field-sizing: content; overflow-wrap: anywhere; border-bottom: 1px solid var(--rule-strong); }
 @supports (field-sizing: content) { .blank { resize: none; } }
 .blank[rows="1"] { min-height: 2.1rem; }
 .blank[rows="2"] { min-height: 4.2rem; }
@@ -110,9 +111,11 @@ textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); 
 .fields { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .fields label { display: flex; flex: 1 1 11rem; gap: .5rem; }
 .fields label:first-child { flex: 2 1 15rem; }
-.fields input { flex: 1; border-bottom: 1px solid var(--rule-strong); }
+.fields .line { flex: 1; width: 0; }
 .hint { font-size: .9375rem; color: var(--ink-faint); }
-.tbl input { width: 100%; font-size: 1rem; border-bottom: 1px solid var(--rule-strong); }
+.tbl .line { font-size: 1rem; line-height: 1.4; }
+.tbl:has(.line) { table-layout: fixed; }
+.tbl:has(.line) th:first-child { width: 34%; }
 
 @media print {
   @page { margin: 14mm 16mm; }
@@ -132,7 +135,8 @@ textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); 
   .blank + h2, .blank + h3 { margin-top: 16px; }
   .hint { display: none; }
   .blank { resize: none; }
-  textarea:focus-visible, input:focus-visible { outline: 0; }
-  .tbl input { font-size: 10.5px; border: 0; }
+  textarea:focus-visible { outline: 0; }
+  .tbl .line { font-size: 10.5px; border: 0; }
   tr { break-inside: avoid; }
+  tr:first-child, p:has(+ .blank) { break-after: avoid; }
 }

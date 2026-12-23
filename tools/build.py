@@ -9,6 +9,7 @@ import argparse
 import csv
 import html
 import re
+import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -63,8 +64,8 @@ def telemetry(log, cycles):
 
 
 # Links between the lesson's own files, as the web page serves them.
-SITE = "https://lesson.mru.space/"
-LINKS = {"student.md": SITE, "telemetry.csv": SITE + "telemetry.csv"}
+SITE = "https://cubesatsim.mru.space/lesson"
+LINKS = {"student.md": SITE, "telemetry.csv": SITE + "/telemetry.csv"}
 
 
 def inline(s):
@@ -93,7 +94,7 @@ def markdown(text, doc=False):
             out.append(f'<textarea class="blank" rows="{m[1]}" aria-label="Answer to {label}"></textarea>')
         elif not doc and re.fullmatch(r"(\w+: _+\s*)+", block):
             out.append('<p class="fields">' + "".join(
-                f'<label>{x}: <input type="text" autocomplete="off"></label>' for x in re.findall(r"(\w+): _+", block)) + "</p>")
+                f'<label>{x}: <textarea class="line" rows="1"></textarea></label>' for x in re.findall(r"(\w+): _+", block)) + "</p>")
             out.append('<p class="hint">You can type your answers on this page and print it. '
                        "The page does not save or send them, so print before you close it.</p>")
         elif lines[0].startswith("- "):
@@ -104,7 +105,7 @@ def markdown(text, doc=False):
             for r in rows[1:]:
                 t += "<tr>" + "".join(
                     f"<td{cell}>{inline(c)}</td>" if c or doc else
-                    f'<td><input type="text" autocomplete="off" aria-label="{html.escape(r[0] + " " + rows[0][i])}"></td>'
+                    f'<td><textarea class="line" rows="1" aria-label="{html.escape(r[0] + " " + rows[0][i])}"></textarea></td>'
                     for i, c in enumerate(r)) + "</tr>"
             table = f'<table{" style=" + chr(34) + "border-collapse:collapse;width:100%" + chr(34) if doc else " class=" + chr(34) + "tbl" + chr(34)}>{t}</table>'
             out.append(table if doc else f'<div class="tbl-box">{table}</div>')
@@ -129,9 +130,10 @@ def main():
 
     site = ROOT / "dist" / "web"
     docs = ROOT / "dist" / "docs"
-    for d in (site / "fonts", docs):
+    shutil.rmtree(site, ignore_errors=True)
+    for d in (site / "fonts", site / "lesson", docs):
         d.mkdir(parents=True, exist_ok=True)
-    for path in (LESSON / "telemetry.csv", site / "telemetry.csv"):
+    for path in (LESSON / "telemetry.csv", site / "lesson" / "telemetry.csv"):
         with open(path, "w", newline="") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(COLUMNS)
@@ -141,18 +143,18 @@ def main():
         text = (LESSON / f"{name}.md").read_text()
         (docs / f"{name}.html").write_text(
             f'<html><head><meta charset="utf-8"></head><body style="font-family:Arial;font-size:11pt">\n{markdown(text, doc=True)}\n</body></html>\n')
-    data = '<a href="/telemetry.csv" download>Telemetry (CSV)</a>'
-    (site / "index.html").write_text(page(
+    data = '<a href="/lesson/telemetry.csv" download>Telemetry (CSV)</a>'
+    (site / "lesson.html").write_text(page(
         "Software Troubleshooting Activity · Mru Aerospace", markdown((LESSON / "student.md").read_text()),
         "A classroom lesson on telling a frozen program from a crashed one, from satellite telemetry and on a CubeSatSim.",
         data))
-    (site / "instructor.html").write_text(page(
+    (site / "lesson" / "instructor.html").write_text(page(
         "Software Troubleshooting Activity Guide · Mru Aerospace", markdown((LESSON / "instructor.md").read_text()),
         "Instructor guide with answers for the Software Troubleshooting Activity",
-        data + ' <span class="sep">&middot;</span> <a href="/">Student handout</a>'))
+        data + ' <span class="sep">&middot;</span> <a href="/lesson">Student handout</a>'))
     for f in [*(ROOT / "web" / "fonts").iterdir()]:
         (site / "fonts" / f.name).write_bytes(f.read_bytes())
-    for f in ("style.css", "mark-light.gif", "_headers"):
+    for f in ("style.css", "grow.js", "mark-light.gif", "_headers"):
         (site / f).write_bytes((ROOT / "web" / f).read_bytes())
     print(f"built {len(rows)} rows, 2 pages, 2 docs")
 
