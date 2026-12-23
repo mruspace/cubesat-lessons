@@ -67,6 +67,9 @@ def telemetry(log, cycles):
 SITE = "https://cubesatsim.mru.space/lesson"
 LINKS = {"student.md": SITE, "telemetry.csv": SITE + "/telemetry.csv"}
 
+# Hidden until page.js runs, because the button needs it.
+PRINT = '<span class="print" hidden> <span class="sep">&middot;</span> <button type="button">Print</button></span>'
+
 
 def inline(s):
     s = html.escape(s, quote=False)
@@ -147,14 +150,14 @@ def main():
     (site / "lesson.html").write_text(page(
         "Software Troubleshooting Activity · Mru Aerospace", markdown((LESSON / "student.md").read_text()),
         "A classroom lesson on telling a frozen program from a crashed one, from satellite telemetry and on a CubeSatSim.",
-        data))
+        data + PRINT))
     (site / "lesson" / "instructor.html").write_text(page(
         "Software Troubleshooting Activity Guide · Mru Aerospace", markdown((LESSON / "instructor.md").read_text()),
         "Instructor guide with answers for the Software Troubleshooting Activity",
-        data + ' <span class="sep">&middot;</span> <a href="/lesson">Student handout</a>'))
+        data + ' <span class="sep">&middot;</span> <a href="/lesson">Student handout</a>' + PRINT))
     for f in [*(ROOT / "web" / "fonts").iterdir()]:
         (site / "fonts" / f.name).write_bytes(f.read_bytes())
-    for f in ("style.css", "grow.js", "mark-light.gif", "_headers"):
+    for f in ("style.css", "page.js", "mark-light.gif", "_headers"):
         (site / f).write_bytes((ROOT / "web" / f).read_bytes())
     print(f"built {len(rows)} rows, 2 pages, 2 docs")
 
