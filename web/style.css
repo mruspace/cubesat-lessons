@@ -99,12 +99,20 @@ main b { font-weight: 600; }
 .nav { font-family: var(--mono); font-size: .8rem; color: var(--ink-faint); margin: 1.25rem 0 0; }
 .tbl-box { margin-bottom: 1.5rem; }
 .tbl td:first-child { min-width: 7rem; }
-.blank { height: 2.1rem; margin: 0; border-bottom: 1px solid var(--rule-strong); }
-.fields { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.fields span { display: flex; flex: 1 1 11rem; gap: .5rem; }
-.fields span:first-child { flex: 2 1 15rem; }
-.fields span::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule-strong); margin-bottom: .35em; }
+textarea, input { font: inherit; color: inherit; background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0; min-width: 0; }
+textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.blank { display: block; width: 100%; line-height: 2.1rem; resize: vertical; field-sizing: content;
+  background: repeating-linear-gradient(transparent 0 calc(2.1rem - 1px), var(--rule-strong) calc(2.1rem - 1px) 2.1rem) local; }
+@supports (field-sizing: content) { .blank { resize: none; } }
+.blank[rows="1"] { min-height: 2.1rem; }
+.blank[rows="2"] { min-height: 4.2rem; }
 .blank + h2, .blank + h3 { margin-top: 2.25rem; }
+.fields { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.fields label { display: flex; flex: 1 1 11rem; gap: .5rem; }
+.fields label:first-child { flex: 2 1 15rem; }
+.fields input { flex: 1; border-bottom: 1px solid var(--rule-strong); }
+.hint { font-size: .9375rem; color: var(--ink-faint); }
+.tbl input { width: 100%; font-size: 1rem; border-bottom: 1px solid var(--rule-strong); }
 
 @media print {
   @page { margin: 14mm 16mm; }
@@ -118,6 +126,13 @@ main b { font-weight: 600; }
   p { margin-bottom: 6px; }
   .tbl { font-size: 10.5px; }
   .tbl th, .tbl td { padding: 4px 8px 4px 0; }
-  .blank { height: 24px; }
+  .blank { background: none; border: 1px solid var(--rule-strong); line-height: 1.6; padding: 4px 6px; break-inside: avoid; }
+  .blank[rows="1"] { min-height: 30px; }
+  .blank[rows="2"] { min-height: 56px; }
+  .blank + h2, .blank + h3 { margin-top: 16px; }
+  .hint { display: none; }
+  .blank { resize: none; }
+  textarea:focus-visible, input:focus-visible { outline: 0; }
+  .tbl input { font-size: 10.5px; border: 0; }
   tr { break-inside: avoid; }
 }
