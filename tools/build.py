@@ -78,21 +78,34 @@ def markdown(text, doc=False):
     """The small part of Markdown that the lesson uses."""
     out = []
     cell = ' style="border:1px solid #cfcfc7;padding:5pt;vertical-align:top"' if doc else ""
+    if not doc:  # on the web page, the answer lines under a question are one text box
+        text = re.sub(r"(?m)^____$(\n\n____$)*", lambda m: f"____{m[0].count('____')}", text)
+    title = ""
     for block in re.split(r"\n\s*\n", text.strip()):
         lines = block.split("\n")
         if m := re.match(r"(#+) (.*)", block):
-            n = len(m.group(1))
+            n, title = len(m.group(1)), m.group(2)
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
         elif block == "____":
-            out.append(f"<p>{'_' * 76}</p>" if doc else '<p class="blank"></p>')
+            out.append(f"<p>{'_' * 76}</p>")
+        elif m := re.fullmatch(r"____(\d+)", block):
+            label = html.escape(title.split(":")[0])
+            out.append(f'<textarea class="blank" rows="{m[1]}" aria-label="Answer to {label}"></textarea>')
         elif not doc and re.fullmatch(r"(\w+: _+\s*)+", block):
-            out.append('<p class="fields">' + "".join(f"<span>{x}:</span>" for x in re.findall(r"(\w+): _+", block)) + "</p>")
+            out.append('<p class="fields">' + "".join(
+                f'<label>{x}: <input type="text" autocomplete="off"></label>' for x in re.findall(r"(\w+): _+", block)) + "</p>")
+            out.append('<p class="hint">You can type your answers on this page and print it. '
+                       "The page does not save or send them, so print before you close it.</p>")
         elif lines[0].startswith("- "):
             out.append("<ul>" + "".join(f"<li>{inline(x[2:])}</li>" for x in lines) + "</ul>")
         elif lines[0].startswith("|"):
             rows = [[c.strip() for c in x.strip("|").split("|")] for x in lines if not x.startswith("|---")]
             t = "<tr>" + "".join(f"<th{cell}>{inline(c)}</th>" for c in rows[0]) + "</tr>"
-            t += "".join("<tr>" + "".join(f"<td{cell}>{inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            for r in rows[1:]:
+                t += "<tr>" + "".join(
+                    f"<td{cell}>{inline(c)}</td>" if c or doc else
+                    f'<td><input type="text" autocomplete="off" aria-label="{html.escape(r[0] + " " + rows[0][i])}"></td>'
+                    for i, c in enumerate(r)) + "</tr>"
             table = f'<table{" style=" + chr(34) + "border-collapse:collapse;width:100%" + chr(34) if doc else " class=" + chr(34) + "tbl" + chr(34)}>{t}</table>'
             out.append(table if doc else f'<div class="tbl-box">{table}</div>')
         else:
