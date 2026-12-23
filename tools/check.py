@@ -76,6 +76,9 @@ check("caught cycles", where("result", "caught"), [300, 301, 302])
 check("withheld cycles", where("result", "withheld"), [150])
 check("idle cycles", where("result", "idle"), [303])
 
+# the handout must not link to a page that shows the answers
+check("handout links to answers", re.findall(r"\]\(([^)]*(?:mruspace|instructor|research|atchdog)[^)]*)\)", student), [])
+
 key = guide.split("## Part 1: Questions and answers")[1].split("## About the data")[0]
 answers = re.split(r"### Question \d+", key)[1:]
 want = {1: [62], 2: [60, 61, 62], 3: [62, 63, 64], 4: [150, 153, 155, 157, 159],
