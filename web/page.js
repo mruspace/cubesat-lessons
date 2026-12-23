@@ -1,3 +1,10 @@
+// Shows the Print button.
+const printLink = document.querySelector(".print");
+if (printLink && window.print) {
+  printLink.hidden = false;
+  printLink.querySelector("button").addEventListener("click", () => window.print());
+}
+
 // Makes the answer boxes grow with the text in browsers that have no
 // field-sizing. It does not save or send anything.
 if (!CSS.supports("field-sizing", "content")) {
