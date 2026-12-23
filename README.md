@@ -23,4 +23,4 @@ python3 tools/check.py
 
 The lessons and the data are under [CC BY 4.0](LICENSE). The code in `tools/` is under [Apache-2.0](tools/LICENSE). The Mru name and logo are covered by [TRADEMARK.md](TRADEMARK.md).
 
-Contact: contact@mru.space
+Questions: will@mru.space

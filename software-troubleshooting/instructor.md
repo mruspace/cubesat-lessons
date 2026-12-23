@@ -1,6 +1,6 @@
 # Software Troubleshooting Activity Guide
 
-Instructor guide with answers, by Will Binns, Mru Aerospace. Version 1, draft for review, December 2026. contact@mru.space
+Instructor guide with answers, by Will Binns, Mru Aerospace. Version 1, draft for review, December 2026. Questions: will@mru.space
 
 ## Overview
 
