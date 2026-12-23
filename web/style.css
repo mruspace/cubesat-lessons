@@ -100,6 +100,10 @@ main b { font-weight: 600; }
 .tbl-box { margin-bottom: 1.5rem; }
 .tbl td:first-child { min-width: 7rem; }
 .blank { height: 2.1rem; margin: 0; border-bottom: 1px solid var(--rule-strong); }
+.fields { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.fields span { display: flex; flex: 1 1 11rem; gap: .5rem; }
+.fields span:first-child { flex: 2 1 15rem; }
+.fields span::after { content: ""; flex: 1; border-bottom: 1px solid var(--rule-strong); margin-bottom: .35em; }
 .blank + h2, .blank + h3 { margin-top: 2.25rem; }
 
 @media print {
