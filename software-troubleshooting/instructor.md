@@ -1,4 +1,4 @@
-# Hung or Dead? Finding a Processor Fault from Telemetry
+# Software Troubleshooting Activity Guide
 
 Instructor guide with answers. Version 1, draft for review, December 2026. Will Binns, contact@mru.space
 
@@ -16,7 +16,7 @@ Part 1 needs no CubeSatSim, so it also works alone. For younger students or a sh
 
 - To find an event in a long telemetry record by looking for what changes
 - To tell when a fault started from when the software noticed it
-- To tell a hung program from a dead one by how it responds to a reset
+- To tell a frozen program from a crashed one by how it responds to a reset
 - Why a spacecraft limits its own automatic resets
 - To tell a restarted program from a restarted Raspberry Pi, using Uptime and Resets
 
@@ -68,17 +68,17 @@ Read "How the software works" with the class. Then let the teams work through th
 
 Some teams will say that the trouble started in cycle 151, by counting back three cycles from 153. That is good reasoning. The withheld cycle does not count toward the three, so the real start is 150.
 
-### Question 5: Hung or dead?
+### Question 5: Frozen or crashed?
 
-**Ask:** One of the two copies was hung and the other was dead. Which was which? What in the telemetry tells you?
+**Ask:** One of the two copies was frozen and the other had crashed. Which was which? What in the telemetry tells you?
 
-**Answer:** Copy 1 was hung, because one reset brought it back. Copy 2 was dead, because it stayed silent after three resets. Before the reset the two look the same. The response to the reset is the evidence.
+**Answer:** Copy 1 was frozen, because one reset brought it back. Copy 2 had crashed, because it stayed silent after three resets. Before the reset the two look the same. The response to the reset is the evidence.
 
 ### Question 6: The limit
 
 **Ask:** Why does the software stop after three resets? What could happen if it had no limit?
 
-**Answer:** A dead copy never passes the test. With no limit, the software would reset it again and again for the rest of the mission and spend time and power on a part that cannot come back.
+**Answer:** A crashed copy never passes the test. With no limit, the software would reset it again and again for the rest of the mission and spend time and power on a part that cannot come back.
 
 ### Question 7: The third failure
 
@@ -100,11 +100,11 @@ Some teams will say that the trouble started in cycle 151, by counting back thre
 
 | Cycle | Symptom | Cause | Did a reset restore it? |
 |---|---|---|---|
-| 60 | Copy 1 goes silent | A simulated hang. The fault injector held back its requests until a reset. | Yes, on the first reset |
-| 150 | Copy 2 goes silent | Its process was killed by the operating system's kill signal (SIGKILL). | No, not in three resets |
-| 300 | Copy 1 goes silent again | The same simulated hang | Yes, on the first reset |
+| 60 | Copy 1 goes silent | A simulated freeze. The fault injector held back its requests until a reset. | Yes, on the first reset |
+| 150 | Copy 2 goes silent | A simulated crash. The operating system ended its process (SIGKILL). | No, not in three resets |
+| 300 | Copy 1 goes silent again | The same simulated freeze | Yes, on the first reset |
 
-A reset in this run did not start a new process, so the killed copy could not come back.
+A reset in this run did not start a new process, so the crashed copy could not come back.
 
 ## Part 2: The CubeSatSim
 
@@ -118,7 +118,7 @@ This part follows the Troubleshooting guide. We worked it out from the CubeSatSi
 
 Choose the order of the two exercises yourself and do not announce it. Give students three minutes after each one.
 
-### Exercise: The program hangs
+### Exercise: The program freezes
 
 **Setup:** Type this command. It freezes the main program but does not end it.
 
@@ -130,7 +130,7 @@ Choose the order of the two exercises yourself and do not announce it. Give stud
 
 **Restore:** Send DTMF 3# or press and release the pushbutton. To continue without a restart, type `sudo systemctl kill -s CONT cubesatsim`.
 
-### Exercise: The program is killed
+### Exercise: The program crashes
 
 **Setup:** Type this command. It ends the main program at once.
 
@@ -138,37 +138,37 @@ Choose the order of the two exercises yourself and do not announce it. Give stud
 
 **Symptoms:** New frames stop, then come back with no help. In BPSK mode this can take a minute or more, because the new copy of the program must first restart the transmit service.
 
-**Causes:** A crash, such as a bad memory access, or Linux ending the program when memory runs out.
+**Causes:** A bug, such as a bad memory access, or Linux ending the program when memory runs out.
 
 **Restore:** Nothing to do. Linux starts the program again.
 
 ### Question 9: Which is which?
 
-**Ask:** Which fault was the hang, and which one killed the program? What did you see that tells you?
+**Ask:** Which fault froze the program, and which one crashed it? What did you see that tells you?
 
-**Answer:** The hang is the one that did not recover by itself. The killed program came back with no help. Until then the two look the same in FoxTelem, because the frames stop in both.
+**Answer:** The frozen program did not recover by itself. The crashed program came back with no help. Until then the two look the same in FoxTelem, because the frames stop in both.
 
 ### Question 10: The blue LED
 
 **Ask:** Look at the blue LED in your table. Does a blinking LED prove that the main program is running? Why or why not?
 
-**Answer:** No. In BPSK mode a different program, transmit, blinks the LED on a timer. It keeps blinking while the main program is hung. A sign of life must come from the program that you want to check.
+**Answer:** No. In BPSK mode a different program, transmit, blinks the LED on a timer. It keeps blinking while the main program is frozen. A sign of life must come from the program that you want to check.
 
 ### Question 11: Recover it from the ground
 
-**Ask:** The program is hung and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another hang. What do Uptime and Resets show each time?
+**Ask:** The program is frozen and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another freeze. What do Uptime and Resets show each time?
 
-**Answer:** Send a Command and Control message by radio. DTMF 3# selects BPSK mode again, and that restarts the main program. It works during a hang because a separate program listens for commands. The Raspberry Pi itself keeps running, so Uptime carries on and Resets stays the same. The pushbutton restarts the whole Pi, so Uptime starts again near zero and Resets goes up by one.
+**Answer:** Send a Command and Control message by radio. DTMF 3# selects BPSK mode again, and that restarts the main program. It works during a freeze because a separate program listens for commands. The Raspberry Pi itself keeps running, so Uptime carries on and Resets stays the same. The pushbutton restarts the whole Pi, so Uptime starts again near zero and Resets goes up by one.
 
 ### Question 12: Two systems
 
-**Ask:** On the satellite, a reset brought back the hung copy and not the dead one. What happened on the CubeSatSim? Why are the two systems different?
+**Ask:** On the satellite, a reset brought back the frozen copy and not the crashed one. What happened on the CubeSatSim? Why are the two systems different?
 
-**Answer:** It was the other way around. The killed program came back by itself and the hung one stayed stuck. On the CubeSatSim, Linux watches for a program that ends and starts it again (the setting is Restart=always). A hung program has not ended, so Linux sees nothing wrong. On the satellite, the manager watched for silence, so it noticed both faults. Its reset did not start a new process, so it could not bring back a killed copy.
+**Answer:** It was the other way around. The crashed program came back by itself and the frozen one stayed stuck. On the CubeSatSim, Linux watches for a program that ends and starts it again (the setting is Restart=always). A frozen program has not ended, so Linux sees nothing wrong. On the satellite, the manager watched for silence, so it noticed both faults. Its reset did not start a new process, so it could not bring back a crashed copy.
 
 ### Question 13: Make it better
 
-**Ask:** What could you add to the CubeSatSim so that it recovers from a hang with no help from the ground?
+**Ask:** What could you add to the CubeSatSim so that it recovers from a freeze with no help from the ground?
 
 **Answer:** A watchdog. It is a timer that restarts the program, or the whole Raspberry Pi, unless the program keeps telling it that all is well. The signal must come from the main loop, for the reason in Question 10. Ask students what limit they would set on the restarts, as in Question 6.
 

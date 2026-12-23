@@ -1,4 +1,4 @@
-# Hung or Dead? Finding a Processor Fault from Telemetry
+# Software Troubleshooting Activity
 
 Student handout. Version 1, draft for review, December 2026.
 
@@ -6,12 +6,12 @@ Group: ________________________________    Date: __________________
 
 ## Introduction
 
-On November 20, 2026, a program ran for 40 seconds on a processor aboard OPS-SAT PRETTY, an ESA satellite. It ran as three copies, so that the work could go on if a copy failed. Faults were injected on purpose during the run. You have the telemetry. Find out what failed, when it failed and what the software did about it. Then, in Part 2, your instructor causes the same two kinds of fault on a CubeSatSim, and you find them from its telemetry.
+In this activity, you will learn how to tell a frozen program from a crashed one using telemetry. On November 20, 2026, a program ran for 40 seconds on a processor aboard OPS-SAT PRETTY, an ESA satellite. It ran as three copies, so that the work could go on if a copy failed. Faults were injected on purpose during the run. You have the telemetry. Find out what failed, when it failed and what the software did about it. Then, in Part 2, your instructor causes the same two kinds of fault on a CubeSatSim, and you find them from its telemetry.
 
 A copy can fail in two ways that look the same at first, because the copy goes silent in both.
 
-- **Hung:** the copy is stuck. A reset can bring it back.
-- **Dead:** the copy has stopped for good. A reset does not help.
+- **Frozen:** the copy is stuck, so it does nothing. Engineers also say that it hung. A reset can bring it back.
+- **Crashed:** the copy has ended. On this satellite, a reset does not bring it back.
 
 ## How the software works
 
@@ -69,9 +69,9 @@ ____
 
 ____
 
-### Question 5: Hung or dead?
+### Question 5: Frozen or crashed?
 
-One of the two copies was hung and the other was dead. Which was which? What in the telemetry tells you?
+One of the two copies was frozen and the other had crashed. Which was which? What in the telemetry tells you?
 
 ____
 
@@ -103,7 +103,7 @@ ____
 
 ## Part 2: Your CubeSatSim
 
-The CubeSatSim has one Raspberry Pi and one copy of its main program, so there is nothing to vote with. Your instructor will cause two faults in that program, one at a time. One makes the program hang. The other kills it. Your instructor will not say which is which.
+The CubeSatSim has one Raspberry Pi and one copy of its main program, so there is nothing to vote with. Your instructor will cause two faults in that program, one at a time. One makes the program freeze. The other makes it crash. Your instructor will not say which is which.
 
 Start with the CubeSatSim in BPSK mode and FoxTelem decoding its telemetry. Click a value in FoxTelem to open its graph. The time axis shows two numbers that you need. **Uptime** is the seconds since the Raspberry Pi last started. **Resets** counts how many times the Pi has started.
 
@@ -119,7 +119,7 @@ Fill in the first column before the first fault. After each fault, watch for thr
 
 ### Question 9: Which is which?
 
-Which fault was the hang, and which one killed the program? What did you see that tells you?
+Which fault froze the program, and which one crashed it? What did you see that tells you?
 
 ____
 
@@ -135,7 +135,7 @@ ____
 
 ### Question 11: Recover it from the ground
 
-The program is hung and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another hang. What do Uptime and Resets show each time?
+The program is frozen and the CubeSatSim is in orbit, so nobody can touch it. How can you restart the program? Try it. Then try the pushbutton after another freeze. What do Uptime and Resets show each time?
 
 ____
 
@@ -143,7 +143,7 @@ ____
 
 ### Question 12: Two systems
 
-On the satellite, a reset brought back the hung copy and not the dead one. What happened on the CubeSatSim? Why are the two systems different?
+On the satellite, a reset brought back the frozen copy and not the crashed one. What happened on the CubeSatSim? Why are the two systems different?
 
 ____
 
@@ -151,7 +151,7 @@ ____
 
 ### Question 13: Make it better
 
-What could you add to the CubeSatSim so that it recovers from a hang with no help from the ground?
+What could you add to the CubeSatSim so that it recovers from a freeze with no help from the ground?
 
 ____
 

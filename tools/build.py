@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LESSON = ROOT / "hung-or-dead"
+LESSON = ROOT / "software-troubleshooting"
 RUN = "opssat/results/2026-11-20-ops-sat-pretty-on-board-run4"
 MODES = ["VOTE", "COMPARE", "SELF-CHECK"]
 COLUMNS = ["cycle", "time_s", "copy0", "copy1", "copy2", "resets0", "resets1",
@@ -123,12 +123,12 @@ def main():
             f'<html><head><meta charset="utf-8"></head><body style="font-family:Arial;font-size:11pt">\n{markdown(text, doc=True)}\n</body></html>\n')
     data = '<a href="/telemetry.csv" download>Telemetry (CSV)</a>'
     (site / "index.html").write_text(page(
-        "Hung or Dead? · Mru", markdown((LESSON / "student.md").read_text()),
-        "A classroom lesson on finding a hung program and a dead one, from satellite telemetry and on a CubeSatSim.",
+        "Software Troubleshooting Activity · Mru", markdown((LESSON / "student.md").read_text()),
+        "A classroom lesson on telling a frozen program from a crashed one, from satellite telemetry and on a CubeSatSim.",
         data))
     (site / "instructor.html").write_text(page(
-        "Hung or Dead? Instructor guide · Mru", markdown((LESSON / "instructor.md").read_text()),
-        "Instructor guide with answers for the lesson Hung or Dead?",
+        "Software Troubleshooting Activity Guide · Mru", markdown((LESSON / "instructor.md").read_text()),
+        "Instructor guide with answers for the Software Troubleshooting Activity",
         data + ' <span class="sep">&middot;</span> <a href="/">Student handout</a>'))
     for f in [*(ROOT / "web" / "fonts").iterdir()]:
         (site / "fonts" / f.name).write_bytes(f.read_bytes())

@@ -4,7 +4,7 @@ Classroom lessons that use telemetry from Mru Flight's runs in orbit on ESA's OP
 
 | Lesson | Students find | Files |
 |---|---|---|
-| Hung or Dead? | Which copy of a program hung, which one died and how a reset tells them apart | [Student handout](hung-or-dead/student.md), [instructor guide with answers](hung-or-dead/instructor.md), [telemetry](hung-or-dead/telemetry.csv) |
+| Software Troubleshooting Activity | Which copy of a program froze, which one crashed and how a reset tells them apart | [Student handout](software-troubleshooting/student.md), [instructor guide with answers](software-troubleshooting/instructor.md), [telemetry](software-troubleshooting/telemetry.csv) |
 
 The format follows the [CubeSatSim Activity Guides](https://github.com/alanbjohnston/CubeSatSim/wiki/CubeSatSim-Activity-Guides) from AMSAT.
 
