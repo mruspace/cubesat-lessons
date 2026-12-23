@@ -1,6 +1,6 @@
 # CubeSat lessons
 
-Classroom lessons that use telemetry from [Mru Flight](https://github.com/mruspace/flight)'s runs in orbit on ESA's [OPS-SAT PRETTY](https://opssat.esa.int/missions/pretty) satellite. Students get only the telemetry and find the fault. Then they find the same kinds of fault on a [CubeSatSim](https://cubesatsim.org). They are by [Mru](https://mru.space), which keeps complex systems on Earth and in space operating as components degrade or fail.
+Classroom lessons that use telemetry from [Mru Flight](https://github.com/mruspace/flight)'s runs in orbit on ESA's [OPS-SAT PRETTY](https://opssat.esa.int/missions/pretty) satellite. Students get only the telemetry and find the fault. Then they find the same kinds of fault on a [CubeSatSim](https://cubesatsim.org). They are by [Mru Aerospace](https://mru.space), which keeps complex systems on Earth and in space operating as components degrade or fail.
 
 | Lesson | Students find | Files |
 |---|---|---|

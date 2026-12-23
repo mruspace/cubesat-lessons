@@ -1,6 +1,6 @@
 # Software Troubleshooting Activity Guide
 
-Instructor guide with answers, by Will Binns, Mru. Version 1, draft for review, December 2026. contact@mru.space
+Instructor guide with answers, by Will Binns, Mru Aerospace. Version 1, draft for review, December 2026. contact@mru.space
 
 ## Overview
 
@@ -182,4 +182,4 @@ The telemetry table was made from the event log that the satellite sent down. Th
 
 The format follows the [CubeSatSim Activity Guides](https://github.com/alanbjohnston/CubeSatSim/wiki/CubeSatSim-Activity-Guides) from AMSAT, by Alan Johnston KU2Y, Fredric Raab KK6NOW and others. Thank you to ESA's OPS-SAT Space Lab and TU Graz, who ran the experiment.
 
-This lesson is by Will Binns, founder of [Mru](https://mru.space). Mru keeps complex systems on Earth and in space operating as components degrade or fail. The lesson and its data are free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit Will Binns, Mru (mru.space).
+This lesson is by Will Binns, founder of [Mru Aerospace](https://mru.space), which keeps complex systems on Earth and in space operating as components degrade or fail. The lesson and its data are free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit Will Binns, Mru Aerospace (mru.space).
