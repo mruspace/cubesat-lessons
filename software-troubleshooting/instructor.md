@@ -1,14 +1,14 @@
 # Software Troubleshooting Activity Guide
 
-Instructor guide with answers. Version 1, draft for review, December 2026. Will Binns, contact@mru.space
+Instructor guide with answers, by Will Binns, Mru. Version 1, draft for review, December 2026. contact@mru.space
 
 ## Overview
 
-In Part 1, students get 40 seconds of real telemetry from a satellite in orbit. Three copies of one program were running when faults were injected on purpose. Using only the telemetry, students work out what failed, when it failed and what the software did about it.
+In Part 1, students get 40 seconds of real telemetry from [a satellite in orbit](https://opssat.esa.int/missions/pretty). Three copies of one program were running when faults were injected on purpose. Using only the telemetry, students work out what failed, when it failed and what the software did about it.
 
-In Part 2, you cause the same two kinds of fault on a CubeSatSim, and students find them in FoxTelem. The two systems recover in opposite ways, and the last questions ask why.
+In Part 2, you cause the same two kinds of fault on a [CubeSatSim](https://cubesatsim.org), and students find them in [FoxTelem](https://www.amsat.org/foxtelem-software-for-windows-mac-linux/). The two systems recover in opposite ways, and the last questions ask why.
 
-The failures that the CubeSatSim can simulate today are in its solar panels, buses, camera, payload, sensors and FM audio. This lesson adds a fault in a running program. It fits after the Telemetry and Troubleshooting activities.
+The [failures that the CubeSatSim can simulate](https://github.com/alanbjohnston/CubeSatSim/wiki/Simulated-Failures) today are in its solar panels, buses, camera, payload, sensors and FM audio. This lesson adds a fault in a running program. It fits after the [Telemetry](https://docs.google.com/document/d/1pqGaFdGKmvQAjt_bG64nGjRbEnUvWNPDsiUiXDs9LT4/edit) and [Troubleshooting](https://docs.google.com/document/d/1gaK44NaxE9qjHAI0vRdjbbfBSLEch95LvHp4C_xfJzM/edit) activities.
 
 Part 1 needs no CubeSatSim, so it also works alone. For younger students or a short class, use Questions 1, 2, 3 and 5 and then Part 2.
 
@@ -22,8 +22,8 @@ Part 1 needs no CubeSatSim, so it also works alone. For younger students or a sh
 
 ## Materials
 
-- The student handout, one for each team
-- The telemetry, as a Google Sheet or a CSV file (399 rows)
+- The [student handout](student.md), one for each team
+- The [telemetry](telemetry.csv), as a Google Sheet or a CSV file (399 rows)
 - A spreadsheet program for each team
 - For Part 2: a CubeSatSim, a ground station running FoxTelem and a way to log into the Raspberry Pi
 - Optional for Part 2: a handheld radio that sends DTMF tones, and a licensed amateur radio operator to use it
@@ -52,7 +52,7 @@ Read "How the software works" with the class. Then let the teams work through th
 
 **Ask:** In which cycle did that copy stop answering? The manager still delivered a result in every one of those cycles. Why could it?
 
-**Answer:** Cycle 60. A copy is marked LOST after three silent cycles in a row, which were 60, 61 and 62. Copies 0 and 2 still answered and agreed, so the vote had two matching answers.
+**Answer:** Cycle 60. A copy is marked LOST after three silent cycles in a row, which were 60, 61 and 62. Copies 0 and 2 still answered and agreed, so the [vote](https://en.wikipedia.org/wiki/Triple_modular_redundancy) had two matching answers.
 
 ### Question 3: The response
 
@@ -101,20 +101,20 @@ Some teams will say that the trouble started in cycle 151, by counting back thre
 | Cycle | Symptom | Cause | Did a reset restore it? |
 |---|---|---|---|
 | 60 | Copy 1 goes silent | A simulated freeze. The fault injector held back its requests until a reset. | Yes, on the first reset |
-| 150 | Copy 2 goes silent | A simulated crash. The operating system ended its process (SIGKILL). | No, not in three resets |
+| 150 | Copy 2 goes silent | A simulated crash. The operating system ended its process ([SIGKILL](https://man7.org/linux/man-pages/man7/signal.7.html)). | No, not in three resets |
 | 300 | Copy 1 goes silent again | The same simulated freeze | Yes, on the first reset |
 
 A reset in this run did not start a new process, so the crashed copy could not come back.
 
 ## Part 2: The CubeSatSim
 
-This part follows the Troubleshooting guide. We worked it out from the CubeSatSim code of December 18, 2026. We tested the commands on a small Linux service with the same settings, but not yet on a CubeSatSim. Please try both exercises before class.
+This part follows the Troubleshooting guide. We worked it out from the [CubeSatSim code](https://github.com/alanbjohnston/CubeSatSim) of December 18, 2026. We tested the commands on a small Linux service with the same settings, but not yet on a CubeSatSim. Please try both exercises before class.
 
 ### Before class
 
 - Put the CubeSatSim in BPSK mode and check that FoxTelem decodes it. Uptime and Resets are on the time axis of a FoxTelem graph.
-- Log into the Raspberry Pi and keep that window out of sight.
-- To use the radio in Question 11, turn on Command and Control with `CubeSatSim/config -T`. Without a radio, use only the pushbutton.
+- [Log into the Raspberry Pi](https://github.com/alanbjohnston/CubeSatSim/wiki/2.-Software-Install#ssh) and keep that window out of sight.
+- To use the radio in Question 11, turn on [Command and Control](https://github.com/alanbjohnston/CubeSatSim/wiki/Command-and-Control) with `CubeSatSim/config -T`. Without a radio, use only the pushbutton.
 
 Choose the order of the two exercises yourself and do not announce it. Give students three minutes after each one.
 
@@ -126,7 +126,7 @@ Choose the order of the two exercises yourself and do not announce it. Give stud
 
 **Symptoms:** New frames stop and do not come back. The blue LED keeps blinking.
 
-**Causes:** A bug, such as a loop that never ends or a wait for a part that never answers. A bit flip in memory can also do it.
+**Causes:** A bug, such as a loop that never ends or a wait for a part that never answers. A [bit flip in memory](https://www.esa.int/articles/radiation-satellites-unseen-enemy) can also do it.
 
 **Restore:** Send DTMF 3# or press and release the pushbutton. To continue without a restart, type `sudo systemctl kill -s CONT cubesatsim`.
 
@@ -164,17 +164,17 @@ Choose the order of the two exercises yourself and do not announce it. Give stud
 
 **Ask:** On the satellite, a reset brought back the frozen copy and not the crashed one. What happened on the CubeSatSim? Why are the two systems different?
 
-**Answer:** It was the other way around. The crashed program came back by itself and the frozen one stayed stuck. On the CubeSatSim, Linux watches for a program that ends and starts it again (the setting is Restart=always). A frozen program has not ended, so Linux sees nothing wrong. On the satellite, the manager watched for silence, so it noticed both faults. Its reset did not start a new process, so it could not bring back a crashed copy.
+**Answer:** It was the other way around. The crashed program came back by itself and the frozen one stayed stuck. On the CubeSatSim, Linux watches for a program that ends and starts it again (the setting is [Restart=always](https://man7.org/linux/man-pages/man5/systemd.service.5.html)). A frozen program has not ended, so Linux sees nothing wrong. On the satellite, the manager watched for silence, so it noticed both faults. Its reset did not start a new process, so it could not bring back a crashed copy.
 
 ### Question 13: Make it better
 
 **Ask:** What could you add to the CubeSatSim so that it recovers from a freeze with no help from the ground?
 
-**Answer:** A watchdog. It is a timer that restarts the program, or the whole Raspberry Pi, unless the program keeps telling it that all is well. The signal must come from the main loop, for the reason in Question 10. Ask students what limit they would set on the restarts, as in Question 6.
+**Answer:** A [watchdog](https://en.wikipedia.org/wiki/Watchdog_timer). It is a timer that restarts the program, or the whole Raspberry Pi, unless the program keeps telling it that all is well. The signal must come from the main loop, for the reason in Question 10. Ask students what limit they would set on the restarts, as in Question 6. For a true story, read [what happened on Mars Pathfinder](https://www.cs.cornell.edu/courses/cs614/1999sp/papers/pathfinder.html) in 1997. A software bug made its watchdog reset the spacecraft again and again.
 
 ## About the data
 
-The run was on November 20, 2026, at 20:28 UTC, on OPS-SAT PRETTY, as experiment exp4051. The program is [Mru Flight](https://github.com/mruspace/flight), version 0.9.0. Every fault was injected on purpose by software, on a schedule. None came from radiation. The three copies ran on one processor with two cores.
+[The run](https://mru.space/research/flight-run4-package/) was on November 20, 2026, at 20:28 UTC, on [OPS-SAT PRETTY](https://opssat.esa.int/missions/pretty), as experiment exp4051. The program is [Mru Flight](https://github.com/mruspace/flight), version 0.9.0, our open-source software that keeps a spacecraft working as its processors fail. Every fault was injected on purpose by software, on a schedule. None came from radiation. The three copies ran on one processor with two cores.
 
 The telemetry table was made from the event log that the satellite sent down. That [log](https://github.com/mruspace/flight/tree/main/opssat/results/2026-11-20-ops-sat-pretty-on-board-run4) is public. Times are the cycle number times 0.1 seconds, counted from the start of cycle 1.
 
@@ -182,4 +182,4 @@ The telemetry table was made from the event log that the satellite sent down. Th
 
 The format follows the [CubeSatSim Activity Guides](https://github.com/alanbjohnston/CubeSatSim/wiki/CubeSatSim-Activity-Guides) from AMSAT, by Alan Johnston KU2Y, Fredric Raab KK6NOW and others. Thank you to ESA's OPS-SAT Space Lab and TU Graz, who ran the experiment.
 
-This lesson and its data are free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit Will Binns, Mru (mru.space).
+This lesson is by Will Binns, founder of [Mru](https://mru.space). Mru keeps complex systems on Earth and in space operating as components degrade or fail. The lesson and its data are free to use and change under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit Will Binns, Mru (mru.space).

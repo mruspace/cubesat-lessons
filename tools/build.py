@@ -62,11 +62,16 @@ def telemetry(log, cycles):
     return rows
 
 
+# Links between the lesson's own files, as the web page serves them.
+SITE = "https://lesson.mru.space/"
+LINKS = {"student.md": SITE, "telemetry.csv": SITE + "telemetry.csv"}
+
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
     s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
-    return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', s)
+    return re.sub(r"\[(.+?)\]\((.+?)\)", lambda m: f'<a href="{LINKS.get(m[2], m[2])}">{m[1]}</a>', s)
 
 
 def markdown(text, doc=False):
