@@ -85,6 +85,8 @@ def markdown(text, doc=False):
             out.append(f"<h{n}>{inline(m.group(2))}</h{n}>")
         elif block == "____":
             out.append(f"<p>{'_' * 76}</p>" if doc else '<p class="blank"></p>')
+        elif not doc and re.fullmatch(r"(\w+: _+\s*)+", block):
+            out.append('<p class="fields">' + "".join(f"<span>{x}:</span>" for x in re.findall(r"(\w+): _+", block)) + "</p>")
         elif lines[0].startswith("- "):
             out.append("<ul>" + "".join(f"<li>{inline(x[2:])}</li>" for x in lines) + "</ul>")
         elif lines[0].startswith("|"):
